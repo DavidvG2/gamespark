@@ -13,6 +13,7 @@ $platform = $_POST['platform'] ?? '';
 $releasejaar = $_POST['releasejaar'] ?? '';
 $status = $_POST['status'] ?? '';
 $beoordeling = $_POST['beoordeling'] ?? '';
+$afbeelding = false;
 $errors = [];
 if (isset($_FILES['afbeelding'])) {
     $afbeelding = $_FILES['afbeelding'];
@@ -22,8 +23,10 @@ if (isset($_FILES['afbeelding'])) {
         $name = $afbeelding['name'];
         $type = $afbeelding['type'];
         $data = file_get_contents($afbeelding['tmp_name']);
+        
         $allowed_types = ['image/jpeg', 'image/png', 'image/gif'];
         if (in_array($type, $allowed_types)) {
+            $afbeelding = $data;
         } else {
             echo "Invalid file type. Only JPEG, PNG, and GIF are allowed.";
         }
@@ -51,13 +54,13 @@ if ($releasejaar === false) {
     $errors[] = 'Invalid Releasejaar (1950-2100)';
 };
 
-// Status: moet een van de opties uit het formulier zijn
+
 $validStatuses = ['Wishlist', 'In bezit', 'Speelt nu', 'Uitgespeeld'];
-if (!in_array($status, $validStatuses, true)) {
+if (!in_array($status, $validStatuses)) {
     $errors[] = 'Invalid Status';
 };
 
-// Beoordeling: hele getal tussen 1 en 10
+// check
 $beoordeling = filter_var($beoordeling, FILTER_VALIDATE_INT, [
     'options' => ['min_range' => 1, 'max_range' => 10],
 ]);
@@ -65,7 +68,17 @@ if ($beoordeling === false) {
     $errors[] = 'Invalid Beoordeling (1-10)';
 };
 
-// Stop als er fouten zijn, anders gaat de INSERT gewoon door
+//no double game check
+$check = $conn->prepare("SELECT COUNT(*) FROM game WHERE gameName = :gameName AND releasejaar = :releasejaar");
+$check->execute([
+    ':gameName' => $gameName,
+    ':releasejaar' => $releasejaar,
+]);
+if ($check->fetchColumn() > 0) {
+    $errors[] = 'Deze game bestaat al';
+};
+
+
 if (!empty($errors)) {
     foreach ($errors as $error) {
         echo $error . '<br>';
@@ -75,14 +88,20 @@ if (!empty($errors)) {
 
 
 
-$query = "INSERT INTO game (gameName, genre)
-          VALUES (:gameName, :genre)";
+$query = "INSERT INTO game (gameName, genre ,data,platform,releasejaar,status,beoordeling )
+          VALUES (:gameName, :genre, :data,:platform,:releasejaar,:status,:beoordeling)";
 
 $statement = $conn->prepare($query);
 $statement->execute([
     ':gameName' => $gameName,
     ':genre' => $genre,
+    ':data' => $afbeelding,
+    ':platform' => $platform,
+    ':releasejaar' => $releasejaar,
+    ':status' => $status,
+    ':beoordeling' => $beoordeling,
 ]);
+$items = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 header('Location: /gamespark/index.php');
 exit;
