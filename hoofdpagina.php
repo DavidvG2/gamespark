@@ -1,6 +1,6 @@
     <?php
     require_once('header.php');
-   require_once('config/conn.php')
+   require_once('config/conn.php');
 
     $query = 'SELECT * FROM game ORDER BY id DESC';
     $statement = $conn->prepare($query);
