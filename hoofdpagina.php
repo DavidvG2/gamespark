@@ -1,5 +1,4 @@
     <?php
-    require_once('header.php');
     require_once('config/conn.php');
 
     $query = 'SELECT * FROM game ORDER BY id DESC';
@@ -17,7 +16,7 @@
     ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,6 +24,7 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <?php require_once('header.php'); ?>
 
     <main>
 
