@@ -44,6 +44,30 @@ header {
     border-bottom: 1px solid var(--border);
 }
 
+.sec2 {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-evenly;
+}
+.sec2 table {
+    width: 95%;
+    border-collapse: collapse;
+}
+.sec2 th,
+.sec2 td {
+    border: 1px solid #333;
+    padding: 8px;
+    text-align: left;
+    height: 1px;
+}
+.game-afbeelding {
+    display: block;
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+}
+}
+
 .headerlogo {
     display: flex;
     align-items: center;
@@ -272,6 +296,13 @@ input[type="file"]::file-selector-button {
 
 .opslaanKnop {
     min-width: 110px;
+}
+
+.Bewerken{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-evenly;
 }
 
 .NaarIndexPaginaKnop {
