@@ -18,6 +18,22 @@
     display: flex;
     justify-content:space-evenly;
 }
+.sec2 table {
+    width: 95%;
+    border-collapse: collapse;
+}
+.sec2 th,
+.sec2 td {
+    border: 1px solid #333;
+    padding: 8px;
+    text-align: left;
+}
+.game-afbeelding {
+    display: block;
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+}
 header{
     border: 2px solid black;
     display: flex;
