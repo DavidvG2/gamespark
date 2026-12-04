@@ -1,4 +1,4 @@
-<?php 
+<?php
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if (!$id) {
     http_response_code(404);
@@ -14,6 +14,17 @@ if (!$game) {
     http_response_code(404);
     exit('Melding niet gevonden.');
 }
+
+// korte helper om tekst veilig te tonen
+function e($waarde)
+{
+    return htmlspecialchars((string) $waarde, ENT_QUOTES, 'UTF-8');
+}
+
+// keuzes voor de dropdowns (waarde => tekst)
+$platforms = ['None' => 'none', 'PC' => 'PC', 'PlayStation' => 'PlayStation', 'Xbox' => 'Xbox', 'NintendoSwitch' => 'Nintendo Switch', 'Mobiel' => 'Mobiel'];
+$genres = ['Actie', 'Avontuur', 'RPG', 'Shooter', 'Platformer', 'Simulatie', 'Strategie', 'Sport', 'Race', 'Puzzel'];
+$statussen = ['Wishlist', 'In bezit', 'Speelt nu', 'Uitgespeeld'];
 ?>
 
 <!DOCTYPE html>
@@ -40,95 +51,90 @@ if (!$game) {
             </div>
 
             <form action="app/http/DataController.php" class="toevoegForm" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="actie" value="update">
+                <input type="hidden" name="id" value="<?= (int) $game['id'] ?>">
+
                 <div class="Form-Group">
                     <div class="editForm-group">
                         <label class="LabelGameToevoegen" for="naam">Naam game * </label>
-                        <p><?= htmlspecialchars($game['gameName'], ENT_QUOTES, 'UTF-8') ?></p>
+                        <p><?= e($game['gameName']) ?></p>
                     </div>
-                      
-                    
-                    <input class="InputGameToevoegen" type="text" id="naam" name="naam" required>
+                    <input class="InputGameToevoegen" type="text" id="naam" name="naam"
+                        value="<?= e($game['gameName']) ?>" required>
                 </div>
 
                 <div class="Form-Group">
-                    <label class="LabelGameToevoegen" for="afbeelding">Afbeelding *</label>
-                    <input class="InputGameToevoegen" type="file" id="afbeelding" name="afbeelding" accept="image/*"
-                        value="Upload" required>
-
+                    <label class="LabelGameToevoegen" for="afbeelding">Afbeelding (leeg = oude houden)</label>
+                    <input class="InputGameToevoegen" type="file" id="afbeelding" name="afbeelding" accept="image/*">
                 </div>
 
                 <div class="Form-Group">
-                     <div class="editForm-group">
-                        <label class="LabelGameToevoegen" for="platform">platform * </label>
-                        <p><?= htmlspecialchars($game['platform'], ENT_QUOTES, 'UTF-8') ?></p>
+                    <div class="editForm-group">
+                        <label class="LabelGameToevoegen" for="platform">Platform * </label>
+                        <p><?= e($game['platform']) ?></p>
                     </div>
                     <select class="InputGameToevoegen" id="platform" name="platform" required>
-                        <option value="None"> none</option>
-                        <option value="PC">PC</option>
-                        <option value="PlayStation">PlayStation</option>
-                        <option value="Xbox">Xbox</option>
-                        <option value="NintendoSwitch">Nintendo Switch</option>
-                        <option value="Mobiel">Mobiel</option>
+                        <?php foreach ($platforms as $waarde => $tekst): ?>
+                            <option value="<?= e($waarde) ?>" <?= $game['platform'] === $waarde ? 'selected' : '' ?>>
+                                <?= e($tekst) ?>
+                            </option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
 
                 <div class="Form-Group">
                     <div class="editForm-group">
                         <label class="LabelGameToevoegen" for="genre">Genre *</label>
-                        <p><?= htmlspecialchars($game['genre'], ENT_QUOTES, 'UTF-8') ?></p>
+                        <p><?= e($game['genre']) ?></p>
                     </div>
                     <select class="InputGameToevoegen" id="genre" name="genre" required>
-                        <option value="" disabled selected>Selecteer genre</option>
-                        <option value="Actie">Actie</option>
-                        <option value="Avontuur">Avontuur</option>
-                        <option value="RPG">RPG</option>
-                        <option value="Shooter">Shooter</option>
-                        <option value="Platformer">Platformer</option>
-                        <option value="Simulatie">Simulatie</option>
-                        <option value="Strategie">Strategie</option>
-                        <option value="Sport">Sport</option>
-                        <option value="Race">Race</option>
-                        <option value="Puzzel">Puzzel</option>
+                        <?php foreach ($genres as $genre): ?>
+                            <option value="<?= e($genre) ?>" <?= $game['genre'] === $genre ? 'selected' : '' ?>>
+                                <?= e($genre) ?>
+                            </option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
 
                 <div class="Form-Group">
                     <div class="editForm-group">
                         <label class="LabelGameToevoegen" for="releasejaar">Releasejaar *</label>
-                        <p><?= htmlspecialchars($game['releasejaar'], ENT_QUOTES, 'UTF-8') ?></p>
+                        <p><?= e($game['releasejaar']) ?></p>
                     </div>
                     <input class="InputGameToevoegen" type="number" id="releasejaar" name="releasejaar" min="1950"
-                        max="2100" required>
+                        max="2100" value="<?= e($game['releasejaar']) ?>" required>
                 </div>
 
                 <div class="Form-Group">
                     <div class="editForm-group">
                         <label class="LabelGameToevoegen" for="status">Status *</label>
-                        <p><?= htmlspecialchars($game['status'], ENT_QUOTES, 'UTF-8') ?></p>
+                        <p><?= e($game['status']) ?></p>
                     </div>
                     <select class="InputGameToevoegen" id="status" name="status" required>
-                        <option value="" disabled selected>Selecteer status</option>
-                        <option value="Wishlist">Wishlist</option>
-                        <option value="In bezit">In bezit</option>
-                        <option value="Speelt nu">Speelt nu</option>
-                        <option value="Uitgespeeld">Uitgespeeld</option>
+                        <?php foreach ($statussen as $status): ?>
+                            <option value="<?= e($status) ?>" <?= $game['status'] === $status ? 'selected' : '' ?>>
+                                <?= e($status) ?>
+                            </option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
 
                 <div class="Form-Group">
                     <div class="editForm-group">
                         <label class="LabelGameToevoegen" for="beoordeling">Beoordeling (1-10) *</label>
-                        <p><?= htmlspecialchars($game['beoordeling'], ENT_QUOTES, 'UTF-8') ?></p>
+                        <p><?= e($game['beoordeling']) ?></p>
                     </div>
                     <input class="InputGameToevoegen" type="number" id="beoordeling" name="beoordeling" min="1" max="10"
-                        required>
+                        value="<?= e($game['beoordeling']) ?>" required>
                 </div>
+
                 <div class="Form-Group">
                     <div class="editForm-group">
                         <label class="LabelGameToevoegen" for="note">Note *</label>
-                        <p><?= htmlspecialchars($game['notitie'], ENT_QUOTES, 'UTF-8') ?></p>
+                        <p><?= e($game['notitie']) ?></p>
                     </div>
-                    <input class="InputGameToevoegen" type="text" id="note" name="note" required>
+                    <input class="InputGameToevoegen" type="text" id="note" name="note"
+                        value="<?= e($game['notitie']) ?>" required>
                 </div>
                 <hr>
 
@@ -136,7 +142,6 @@ if (!$game) {
                     <button type="submit" class="opslaanKnop">Opslaan</button>
                     <a href="index.php" class="NaarIndexPaginaKnop">Annuleren</a>
                 </div>
-                <input type="hidden" name="actie" value="update">
             </form>
             <div class="line"></div>
         </div>
