@@ -14,6 +14,7 @@ $releasejaar = $_POST['releasejaar'] ?? '';
 $status = $_POST['status'] ?? '';
 $beoordeling = $_POST['beoordeling'] ?? '';
 $afbeelding = false;
+$note = $_POST['note'] ??'';
 $errors = [];
 if (isset($_FILES['afbeelding'])) {
     $afbeelding = $_FILES['afbeelding'];
@@ -28,14 +29,14 @@ if (isset($_FILES['afbeelding'])) {
         if (in_array($type, $allowed_types)) {
             $afbeelding = $data;
         } else {
-            echo "Invalid file type. Only JPEG, PNG, and GIF are allowed.";
+            $errors[] = 'Invalid file type. Only JPEG, PNG, and GIF are allowed.';
         }
     } else {
         echo "Upload error occurred.";
         die;
     };
 } else {
-    echo 'is wrong no work';
+    $errors[] = 'Geen afbeelding geüpload';
 };
 $validPlatforms = ['None', 'PC', 'PlayStation', 'Xbox', 'NintendoSwitch', 'Mobiel'];
 $validGenres = ['Actie', 'Avontuur', 'RPG','Shooter', 'Platformer', 'Simulatie', 'Strategie', 'Sport', 'Race', 'Puzzel'];
@@ -88,8 +89,8 @@ if (!empty($errors)) {
 
 
 
-$query = "INSERT INTO game (gameName, genre ,data,platform,releasejaar,status,beoordeling )
-          VALUES (:gameName, :genre, :data,:platform,:releasejaar,:status,:beoordeling)";
+$query = "INSERT INTO game (gameName, genre ,data,platform,releasejaar,status,beoordeling,note )
+          VALUES (:gameName, :genre, :data,:platform,:releasejaar,:status,:beoordeling,:note)";
 
 $statement = $conn->prepare($query);
 $statement->execute([
@@ -100,8 +101,8 @@ $statement->execute([
     ':releasejaar' => $releasejaar,
     ':status' => $status,
     ':beoordeling' => $beoordeling,
+    ':note' => $note,
 ]);
-$items = $statement->fetchAll(PDO::FETCH_ASSOC);
 
-header('Location: /gamespark/index.php');
+header('Location: ../../hoofdpagina.php');
 exit;
