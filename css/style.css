@@ -131,6 +131,9 @@ main {
     font-size: clamp(1.8rem, 4vw, 2.4rem);
     letter-spacing: -0.055em;
 }
+.buttonInBewerken{
+    width: 100%;
+}
 
 .sec1 button,
 .opslaanKnop {
@@ -331,7 +334,42 @@ footer {
     border-top: 1px solid var(--border);
     background: #0f1621;
 }
+.buttonInBewerken{
+    background: var(--accent);
+    border-radius: 9px;
+    color: black;
+    border: 0px;
+    
+}
+/* edit page: label with the current value shown underneath */
+.editForm-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
 
+.editForm-group p {
+    margin: 0;
+    width: fit-content;
+    max-width: 100%;
+    padding: 3px 10px;
+    border: 1px solid rgba(163, 230, 53, 0.25);
+    border-radius: 999px;
+    background: rgba(163, 230, 53, 0.08);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.editForm-group p::before {
+    content: "Huidig: ";
+    color: var(--muted);
+    font-weight: 400;
+}
 @media (max-width: 640px) {
     header {
         align-items: flex-start;

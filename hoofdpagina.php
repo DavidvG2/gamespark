@@ -18,6 +18,7 @@ function getAfbeeldingMimeType($afbeelding)
 
 <!DOCTYPE html>
 <html lang="nl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -70,7 +71,9 @@ function getAfbeeldingMimeType($afbeelding)
                             <td>
                                 <div class="Bewerken">
                                     <button>bekijken</button>
-                                    <button>Bewerken</button>
+                                    <button class="buttonInBewerken">
+                                       <a href="edit.php?id=<?= $game['id'] ?>">Aanpassen</a>
+                                    </button>
                                     <form action="app/http/DataController.php" method="post"
                                         onsubmit="return confirm('Weet je zeker dat je deze game wilt verwijderen?');">
                                         <input type="hidden" name="actie" value="delete">
@@ -87,7 +90,7 @@ function getAfbeeldingMimeType($afbeelding)
             </table>
         </div>
     </main>
-   
+
 
 </html>
 

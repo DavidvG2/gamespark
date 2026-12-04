@@ -17,13 +17,12 @@ if (($_POST['actie'] ?? '') === 'delete') {
     $statement->execute([':id' => $id]);
 
     header('Location: ../../hoofdpagina.php');
-    
-    
-    
+    exit('');
+
+
 }
-
-
-$gameName = trim($_POST['naam'] ?? '');
+elseif (($_POST['actie'] ?? '') === 'create'){
+    $gameName = trim($_POST['naam'] ?? '');
 $genre    = trim($_POST['genre'] ?? '');
 $platform = $_POST['platform'] ?? '';
 $releasejaar = $_POST['releasejaar'] ?? '';
@@ -122,3 +121,11 @@ $statement->execute([
 
 header('Location: ../../hoofdpagina.php');
 exit;
+
+}
+elseif (($_POST['actie'] ?? '') === 'update'){
+
+}
+
+
+
