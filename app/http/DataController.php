@@ -89,8 +89,8 @@ if (!empty($errors)) {
 
 
 
-$query = "INSERT INTO game (gameName, genre ,data,platform,releasejaar,status,beoordeling,note )
-          VALUES (:gameName, :genre, :data,:platform,:releasejaar,:status,:beoordeling,:note)";
+$query = "INSERT INTO game (gameName, genre ,data,platform,releasejaar,status,beoordeling,notitie )
+          VALUES (:gameName, :genre, :data,:platform,:releasejaar,:status,:beoordeling,:notitie)";
 
 $statement = $conn->prepare($query);
 $statement->execute([
@@ -101,7 +101,7 @@ $statement->execute([
     ':releasejaar' => $releasejaar,
     ':status' => $status,
     ':beoordeling' => $beoordeling,
-    ':note' => $note,
+    ':notitie' => $note,
 ]);
 
 header('Location: ../../hoofdpagina.php');
