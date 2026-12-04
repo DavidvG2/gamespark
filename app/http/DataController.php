@@ -6,6 +6,22 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 require_once __DIR__ . '/../../config/conn.php';
+if (($_POST['actie'] ?? '') === 'delete') {
+    $id = filter_var($_POST['id'] ?? '', FILTER_VALIDATE_INT);
+
+    if ($id === false) {
+        exit('Ongeldig id');
+    }
+
+    $statement = $conn->prepare('DELETE FROM game WHERE id = :id');
+    $statement->execute([':id' => $id]);
+
+    header('Location: ../../hoofdpagina.php');
+    
+    
+    
+}
+
 
 $gameName = trim($_POST['naam'] ?? '');
 $genre    = trim($_POST['genre'] ?? '');

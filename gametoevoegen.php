@@ -96,6 +96,7 @@
                     <button type="submit" class="opslaanKnop">Opslaan</button>
                     <a href="index.php" class="NaarIndexPaginaKnop">Annuleren</a>
                 </div>
+                <input type="hidden" name="actie" value="create">
             </form>
             <div class="line"></div>
         </div>

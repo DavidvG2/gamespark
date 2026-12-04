@@ -87,17 +87,7 @@ function getAfbeeldingMimeType($afbeelding)
             </table>
         </div>
     </main>
-    <script>
-        document.querySelectorAll('.deleteKnop').forEach(knop => {
-            knop.addEventListener('click', () => {
-                const id = knop.dataset.id;   // the game's id from data-id
-
-                if (confirm('Weet je zeker dat je deze game wilt verwijderen?')) {
-
-                }
-            });
-        });
-    </script>
+   
 
 </html>
 
