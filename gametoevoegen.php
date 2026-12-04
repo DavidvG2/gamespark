@@ -1,106 +1,112 @@
- <!DOCTYPE html>
- <html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 
- <head>
-     <meta charset="UTF-8">
-     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <title>Document</title>
-     <link rel="stylesheet" href="css/style.css">
- </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
 
- <body>
-     <?php
-        require_once('header.php');
-        ?>
+<body>
+    <?php
+    require_once('header.php');
+    ?>
 
-     <main>
+    <main>
 
-         <div class="gameToevoegen">
-             <div class="ToevoegFormHeader">
-                 <a href="index.php" class="NaarIndexPaginaKnopBoven"> ←Terug naar Games </a>
-                 <h1>Game toevoegen</h1>
-             </div>
+        <div class="gameToevoegen">
+            <div class="ToevoegFormHeader">
+                <a href="index.php" class="NaarIndexPaginaKnopBoven"> ←Terug naar Games </a>
+                <h1>Game toevoegen</h1>
+            </div>
 
-             <form action="app/http/DataController.php" class="toevoegForm" method="post"  enctype="multipart/form-data">
+            <form action="app/http/DataController.php" class="toevoegForm" method="post" enctype="multipart/form-data">
 
-                 <div class="Form-Group">
-                     <label class="LabelGameToevoegen" for="naam">Naam game *</label>
-                     <input class="InputGameToevoegen" type="text" id="naam" name="naam" required>
-                 </div>
+                <div class="Form-Group">
+                    <label class="LabelGameToevoegen" for="naam">Naam game *</label>
+                    <input class="InputGameToevoegen" type="text" id="naam" name="naam" required>
+                </div>
 
-                 <div class="Form-Group">
-                     <label class="LabelGameToevoegen" for="afbeelding">Afbeelding *</label>
-                     <input class="InputGameToevoegen" type="file" id="afbeelding" name="afbeelding" accept="image/*" value="Upload" required> 
-                    
-                 </div>
+                <div class="Form-Group">
+                    <label class="LabelGameToevoegen" for="afbeelding">Afbeelding *</label>
+                    <input class="InputGameToevoegen" type="file" id="afbeelding" name="afbeelding" accept="image/*"
+                        value="Upload" required>
 
-                 <div class="Form-Group">
-                     <label class="LabelGameToevoegen" for="platform">Platform *</label>
-                     <select class="InputGameToevoegen" id="platform" name="platform" required>
+                </div>
+
+                <div class="Form-Group">
+                    <label class="LabelGameToevoegen" for="platform">Platform *</label>
+                    <select class="InputGameToevoegen" id="platform" name="platform" required>
                         <option value="None"> none</option>
-                         <option value="PC">PC</option>
-                         <option value="PlayStation">PlayStation</option>
-                         <option value="Xbox">Xbox</option>
-                         <option value="NintendoSwitch">Nintendo Switch</option>
-                         <option value="Mobiel">Mobiel</option>
-                     </select>
-                 </div>
+                        <option value="PC">PC</option>
+                        <option value="PlayStation">PlayStation</option>
+                        <option value="Xbox">Xbox</option>
+                        <option value="NintendoSwitch">Nintendo Switch</option>
+                        <option value="Mobiel">Mobiel</option>
+                    </select>
+                </div>
 
-                 <div class="Form-Group">
-                     <label class="LabelGameToevoegen" for="genre">Genre *</label>
-                     <select class="InputGameToevoegen" id="genre" name="genre" required>
-                         <option value="" disabled selected>Selecteer genre</option>
-                         <option value="Actie">Actie</option>
-                         <option value="Avontuur">Avontuur</option>
-                         <option value="RPG">RPG</option>
-                         <option value="Shooter">Shooter</option>
-                         <option value="Platformer">Platformer</option>
-                         <option value="Simulatie">Simulatie</option>
-                         <option value="Strategie">Strategie</option>
-                         <option value="Sport">Sport</option>
-                         <option value="Race">Race</option>
-                         <option value="Puzzel">Puzzel</option>
-                     </select>
-                 </div>
+                <div class="Form-Group">
+                    <label class="LabelGameToevoegen" for="genre">Genre *</label>
+                    <select class="InputGameToevoegen" id="genre" name="genre" required>
+                        <option value="" disabled selected>Selecteer genre</option>
+                        <option value="Actie">Actie</option>
+                        <option value="Avontuur">Avontuur</option>
+                        <option value="RPG">RPG</option>
+                        <option value="Shooter">Shooter</option>
+                        <option value="Platformer">Platformer</option>
+                        <option value="Simulatie">Simulatie</option>
+                        <option value="Strategie">Strategie</option>
+                        <option value="Sport">Sport</option>
+                        <option value="Race">Race</option>
+                        <option value="Puzzel">Puzzel</option>
+                    </select>
+                </div>
 
-                 <div class="Form-Group">
-                     <label class="LabelGameToevoegen" for="releasejaar">Releasejaar *</label>
-                     <input class="InputGameToevoegen" type="number" id="releasejaar" name="releasejaar" min="1950" max="2100" required>
-                 </div>
+                <div class="Form-Group">
+                    <label class="LabelGameToevoegen" for="releasejaar">Releasejaar *</label>
+                    <input class="InputGameToevoegen" type="number" id="releasejaar" name="releasejaar" min="1950"
+                        max="2100" required>
+                </div>
 
-                 <div class="Form-Group">
-                     <label class="LabelGameToevoegen" for="status">Status *</label>
-                     <select class="InputGameToevoegen" id="status" name="status" required>
-                         <option value="" disabled selected>Selecteer status</option>
-                         <option value="Wishlist">Wishlist</option>
-                         <option value="In bezit">In bezit</option>
-                         <option value="Speelt nu">Speelt nu</option>
-                         <option value="Uitgespeeld">Uitgespeeld</option>
-                     </select>
-                 </div>
+                <div class="Form-Group">
+                    <label class="LabelGameToevoegen" for="status">Status *</label>
+                    <select class="InputGameToevoegen" id="status" name="status" required>
+                        <option value="" disabled selected>Selecteer status</option>
+                        <option value="Wishlist">Wishlist</option>
+                        <option value="In bezit">In bezit</option>
+                        <option value="Speelt nu">Speelt nu</option>
+                        <option value="Uitgespeeld">Uitgespeeld</option>
+                    </select>
+                </div>
 
-                 <div class="Form-Group">
-                     <label class="LabelGameToevoegen" for="beoordeling">Beoordeling (1-10) *</label>
-                     <input class="InputGameToevoegen" type="number" id="beoordeling" name="beoordeling" min="1" max="10" required>
-                 </div>
+                <div class="Form-Group">
+                    <label class="LabelGameToevoegen" for="beoordeling">Beoordeling (1-10) *</label>
+                    <input class="InputGameToevoegen" type="number" id="beoordeling" name="beoordeling" min="1" max="10"
+                        required>
+                </div>
+                <div class="Form-Group">
+                    <label class="LabelGameToevoegen" for="Note">Note *</label>
+                    <input class="InputGameToevoegen" type="text" id="Note" name="Note" required>
+                </div>
+                <hr>
 
-                 <hr>
+                <div class="Form-Knoppen">
+                    <button type="submit" class="opslaanKnop">Opslaan</button>
+                    <a href="index.php" class="NaarIndexPaginaKnop">Annuleren</a>
+                </div>
+            </form>
+            <div class="line"></div>
+        </div>
 
-                 <div class="Form-Knoppen">
-                     <button type="submit" class="opslaanKnop">Opslaan</button>
-                     <a href="index.php" class="NaarIndexPaginaKnop">Annuleren</a>
-                 </div>
-             </form>
-             <div class="line"></div>
-         </div>
+    </main>
 
-     </main>
+    <?php
+    require_once('footer.php');
+    ?>
 
-     <?php
-        require_once('footer.php');
-        ?>
-
- </body>
+</body>
 
 
- </html>
+</html>
