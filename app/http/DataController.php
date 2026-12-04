@@ -89,7 +89,7 @@ if (!empty($errors)) {
 
 
 
-$query = "INSERT INTO game (gameName, genre ,data,platform,releasejaar,status,beoordeling,note )
+$query = "INSERT INTO game (gameName, genre ,data,platform,releasejaar,status,beoordeling,notitie )
           VALUES (:gameName, :genre, :data,:platform,:releasejaar,:status,:beoordeling,:note)";
 
 $statement = $conn->prepare($query);

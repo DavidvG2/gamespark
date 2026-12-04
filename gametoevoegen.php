@@ -87,8 +87,8 @@
                         required>
                 </div>
                 <div class="Form-Group">
-                    <label class="LabelGameToevoegen" for="Note">Note *</label>
-                    <input class="InputGameToevoegen" type="text" id="Note" name="Note" required>
+                    <label class="LabelGameToevoegen" for="note">Note *</label>
+                    <input class="InputGameToevoegen" type="text" id="note" name="note" required>
                 </div>
                 <hr>
 
