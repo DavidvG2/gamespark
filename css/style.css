@@ -348,6 +348,12 @@ footer {
     gap: 6px;
     min-width: 0;
 }
+.gametoevoegbuttons{
+    display: flex;
+    flex-direction: row-reverse;
+
+    
+}
 
 .editForm-group p {
     margin: 0;

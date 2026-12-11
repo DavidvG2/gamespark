@@ -15,7 +15,7 @@
         echo 'ok';
 
     }
-    header('Location: hoofdpagina.php');
+    header('Location: gamespark/hoofdpagina.php');
     ?>
 </body>
 

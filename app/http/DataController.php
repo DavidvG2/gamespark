@@ -98,8 +98,7 @@ if (($_POST['actie'] ?? '') === 'delete') {
     ]);
     if ($check->fetchColumn() > 0) {
         $errors[] = 'Deze game bestaat al';
-    }
-    ;
+    };
 
 
     if (!empty($errors)) {

@@ -33,7 +33,12 @@ function getAfbeeldingMimeType($afbeelding)
 
         <div class="sec1">
             <h2>Games</h2>
-            <button><a href="gametoevoegen.php">Game Toevoegen</a></button>
+            <div class="gametoevoegbuttons">
+                <button><a href="gametoevoegen.php">Game Toevoegen</a></button>
+                <input type="search" id="searchBox" placeholder="Zoek op naam of releasejaar...">
+
+            </div>
+
         </div>
 
         <div class="sec2">
@@ -51,9 +56,10 @@ function getAfbeeldingMimeType($afbeelding)
                         <th scope="col">Bewerken</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody id="gameList">
                     <?php foreach ($games as $game): ?>
-                        <tr>
+                        <tr data-naam="<?= htmlspecialchars(mb_strtolower($game['gameName']), ENT_QUOTES, 'UTF-8') ?>"
+                            data-jaar="<?= htmlspecialchars($game['releasejaar'], ENT_QUOTES, 'UTF-8') ?>">
                             <td><?= htmlspecialchars($game['gameName'], ENT_QUOTES, 'UTF-8') ?></td>
                             <td>
                                 <?php if (!empty($game['data'])): ?>
@@ -72,10 +78,11 @@ function getAfbeeldingMimeType($afbeelding)
                                 <div class="Bewerken">
                                     <button>bekijken</button>
                                     <button class="buttonInBewerken">
-                                       <a href="edit.php?id=<?= $game['id'] ?>">Aanpassen</a>
+                                        <a href="edit.php?id=<?= $game['id'] ?>">Aanpassen</a>
                                     </button>
                                     <form action="app/http/DataController.php" method="post"
-                                        onsubmit="return confirm('Weet je zeker dat je deze game wilt verwijderen?');">
+                                        onsubmit="return confirm('Weet je zeker dat je deze  <?= $game['gameName'] ?>  <?= $game['releasejaar'] ?> wilt verwijderen?');">
+
                                         <input type="hidden" name="actie" value="delete">
                                         <input type="hidden" name="id" value="<?= $game['id'] ?>">
                                         <button class="buttonInBewerken" type="submit">delete</button>
@@ -88,8 +95,28 @@ function getAfbeeldingMimeType($afbeelding)
                     <?php endforeach; ?>
                 </tbody>
             </table>
+            <p id="geenResultaten" style="display: none;">Geen games gevonden.</p>
         </div>
     </main>
+
+    <script>
+       
+        document.getElementById('searchBox').addEventListener('input', function () {
+            const filter = this.value.trim().toLowerCase();
+            let zichtbaar = 0;
+
+            document.querySelectorAll('#gameList tr').forEach(rij => {
+                const naamMatch = rij.dataset.naam.includes(filter);
+                const jaarMatch = rij.dataset.jaar === filter;
+                const toon = filter === '' || naamMatch || jaarMatch;
+
+                rij.style.display = toon ? '' : 'none';
+                if (toon) zichtbaar++;
+            });
+
+            document.getElementById('geenResultaten').style.display = zichtbaar === 0 ? '' : 'none';
+        });
+    </script>
 
 
 </html>
