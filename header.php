@@ -6,9 +6,8 @@
     </div>
 
     <nav>
-        <a href="">games</a>
-        <a href="">over ons</a>
-        <a href="">huej</a>
+        <a href="index.php">games</a>
+        <a href="overons.php">over ons</a>
     </nav>
 
    </header>
